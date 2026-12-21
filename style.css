@@ -1,12 +1,22 @@
-:root{--primary:#0f5e9c}
+:root{--header:#0f5e9c;--bg:#fff;--text:#1b2733;--primary:#0f5e9c;--link:#0f5e9c;--note-bg:#eef5fb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a22;--text:#e3e9ef;--primary:#7ab8ee;--link:#7ab8ee;--note-bg:#1c2a38;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a22;--text:#e3e9ef;--primary:#7ab8ee;--link:#7ab8ee;--note-bg:#1c2a38;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;color:#1b2733;background:#fff}
-header{background:var(--primary);color:#fff;padding:2.5rem 1rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+header{position:relative;background:var(--header);color:#fff;padding:2.5rem 1rem}
 header h1,header p{max-width:42rem;margin:0 auto}
 header img{display:block;margin:0 0 .75rem max(0px,calc((100% - 42rem)/2))}
 header h1{font-size:2rem}
 header p{margin-top:.5rem;font-size:1.15rem}
 main{max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}
 h2{color:var(--primary);margin-top:2rem}
-.note{border-left:4px solid var(--primary);background:#eef5fb;padding:.75rem 1rem}
-a{color:var(--primary)}
+.note{border-left:4px solid var(--primary);background:var(--note-bg);padding:.75rem 1rem}
+a{color:var(--link)}
+.theme-toggle{display:none;position:absolute;top:.75rem;right:.75rem;width:2.5rem;height:2.5rem;padding:0;align-items:center;justify-content:center;border:1px solid #fff;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+html.js .theme-toggle{display:inline-flex}
+.theme-toggle:hover{background:rgba(255,255,255,.2)}
+.theme-toggle:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.theme-toggle .icon-sun{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-toggle .icon-moon{display:none}:root:not([data-theme=light]) .theme-toggle .icon-sun{display:block}}
+:root[data-theme=dark] .theme-toggle .icon-moon{display:none}
+:root[data-theme=dark] .theme-toggle .icon-sun{display:block}
