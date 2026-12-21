@@ -2,7 +2,8 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;color:#1b2733;background:#fff}
 header{background:var(--primary);color:#fff;padding:2.5rem 1rem}
-header h1,header p{max-width:42rem;margin:0 auto}
+header img,header h1,header p{max-width:42rem;margin:0 auto}
+header img{display:block;margin-bottom:.75rem}
 header h1{font-size:2rem}
 header p{margin-top:.5rem;font-size:1.15rem}
 main{max-width:42rem;margin:0 auto;padding:1.5rem 1rem 3rem}
